@@ -167,7 +167,7 @@ function debtFree(){
 const sortedTx=list=>list.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.ts||0)-(a.ts||0));
 
 /* ---------- pieces ---------- */
-const IP={home:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',tx:'M4 8h15l-4-4M20 16H5l4 4',debts:'M3 6h18v12H3zM3 10h18M7 15h4',budget:'M12 3a9 9 0 1 0 9 9h-9zM15 3.4A9 9 0 0 1 20.6 9H15z',accounts:'M4 7h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h11M16 13.5h.01',goals:'M5 21V4M5 4h11l-2 4 2 4H5',settings:'M4 6h9M17 6h3M15 4v4M4 12h3M11 12h9M9 10v4M4 18h11M19 18h1M17 16v4',more:'M6 12h.01M12 12h.01M18 12h.01',plus:'M12 5v14M5 12h14',xfer:'M7 7h12l-3-3M17 17H5l3 3',pay:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM8 12l3 3 5-6',extra:'M13 3 5 14h6l-1 7 8-11h-6z',pen:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',chev:'M9 6l6 6-6 6'};
+const IP={home:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',tx:'M4 8h15l-4-4M20 16H5l4 4',debts:'M3 6h18v12H3zM3 10h18M7 15h4',budget:'M12 3a9 9 0 1 0 9 9h-9zM15 3.4A9 9 0 0 1 20.6 9H15z',accounts:'M4 7h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h11M16 13.5h.01',goals:'M5 21V4M5 4h11l-2 4 2 4H5',settings:'M4 6h9M17 6h3M15 4v4M4 12h3M11 12h9M9 10v4M4 18h11M19 18h1M17 16v4',more:'M6 12h.01M12 12h.01M18 12h.01',plus:'M12 5v14M5 12h14',xfer:'M7 7h12l-3-3M17 17H5l3 3',pay:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM8 12l3 3 5-6',extra:'M13 3 5 14h6l-1 7 8-11h-6z',pen:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',chev:'M9 6l6 6-6 6',sun:'M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5 19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5 19 5M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z',moon:'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'};
 const ic=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IP[n]+'"/></svg>';
 const PAL=['#ffa24c','#f2df58','#c8ea72','#8cc63f','#5f9e22','#ffc98f','#b9d8a0','#e9c46a','#9ccf6e','#d6d6cf','#7fb24a','#f6b97c'];
 const ini=s=>esc(String(s||'?').trim().replace(/^[^A-Za-z0-9]+/,'').slice(0,1).toUpperCase()||'?');
@@ -252,7 +252,7 @@ V.home=()=>{
   h+=card('c-lim lim','Monthly spending limit','Living costs, not counting debt payments','<button class="pill" data-go="budget" aria-label="Edit budget">'+ic('pen')+'</button>',
    tot?'<div><div class="bar"><i class="'+(s.living>tot?'o':'')+'" style="width:'+pct(s.living,tot)+'%"></i></div><div class="lr"><span><b>'+inr(s.living)+'</b> spent'+(s.living>tot?' · <span class="over">'+inr(s.living-tot)+' over</span>':' · '+inr(tot-s.living)+' left')+'</span><span class="k">'+inr(tot)+'</span></div></div>':'<p class="k" style="margin:0">No limit set. Tap the pencil to add one.</p>');
   const [tt,tx,tv,tb]=tip();
-  h+='<section class="card c-tip"><div class="tipc"><div><h3>'+esc(tt)+'</h3><p>'+esc(tx)+'</p><button class="lnk" data-go="'+tv+'">'+tb+ic('chev')+'</button></div><div class="mosaic" aria-hidden="true">'+'<i></i>'.repeat(9)+'</div></div></section>';
+  h+='<section class="card c-tip"><div><h3>'+esc(tt)+'</h3><p>'+esc(tx)+'</p><button class="lnk" data-go="'+tv+'">'+tb+ic('chev')+'</button></div></section>';
   const rec=sortedTx(st.tx).slice(0,8);
   h+=card('c-hist','Transaction history','Latest first','<button class="pill" data-go="tx">All</button>',rec.length?'<div>'+rec.map(t=>txRow(t,1)).join('')+'</div>':empty('No transactions yet','Add your spending and income to see them here.','<button class="btn p" data-act="add">Add transaction</button>'));
   const cats=Object.entries(s.by).sort((x,y)=>y[1]-x[1]);
@@ -348,6 +348,8 @@ V.settings=()=>{
   else if(user)sy='<p style="margin:0">Signed in as <b>'+esc(user.email)+'</b>. Changes save to your account and show on every device you sign in on.</p><div class="btns"><button class="btn s" data-act="signout">Sign out</button></div>';
   else sy='<p style="margin:0">You are using Almostry on this device only.</p><div class="btns"><button class="btn p" data-act="signin">Sign in to sync</button></div>';
   h+=card('','Sync','','',sy);
+  const th=document.documentElement.dataset.theme||'';
+  h+=card('','Appearance','','','<div class="tabs2" role="radiogroup" aria-label="Theme" style="margin:0">'+[['','Match device'],['light','Light'],['dark','Dark']].map(([k,t])=>'<button role="radio" data-act="theme" data-k="'+k+'" aria-selected="'+(th===k)+'" aria-checked="'+(th===k)+'">'+t+'</button>').join('')+'</div>');
   h+=card('','Backup','','','<p style="margin:0">Download everything as a file, or load a backup file. Loading replaces what is here now.</p><div class="btns"><button class="btn p" data-act="export">Download backup</button><button class="btn s" data-act="import">Load backup</button></div>');
   h+=card('','Categories','','','<p class="k" style="margin:0"><b>Spending:</b> '+st.cats.exp.map(esc).join(', ')+'</p><p class="k" style="margin:0"><b>Income:</b> '+st.cats.inc.map(esc).join(', ')+'</p><p class="k" style="margin:0">Add a new one from the category list when you add a transaction.</p>');
   h+=card('','Start over','','','<p style="margin:0">Put back the original debt plan from 14 Dec 2026 and clear every transaction, account and goal.</p><div class="btns"><button class="btn s danger" data-act="reset">Start over</button></div>');
@@ -357,19 +359,51 @@ V.settings=()=>{
 V.more=()=>'<div class="ph"><h1>More</h1></div><div class="menu">'+
   [['accounts','Accounts',inr(cash())+' across '+st.accounts.length],['goals','Goals',st.goals.length?st.goals.length+' saving':'None yet'],['settings','Settings',user?'Synced as '+esc(user.email):'Sync and backup']].map(([v,t,s])=>'<button data-go="'+v+'"><span class="av">'+ic(v)+'</span><span class="grow"><b>'+t+'</b><span class="k">'+s+'</span></span>'+ic('chev')+'</button>').join('')+'</div><footer>Made by Het &amp; Claude</footer>';
 
-function render(){
-  const v=ui.view;
-  $('#view').innerHTML=(V[v]||V.home)();
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let animT=0;
+function countUp(root){
+  if(calm.matches)return;
+  const els=[...root.querySelectorAll('.big,.stat b,.dc1 b,.sum3 b,.val,.gv b')].filter(e=>!e.children.length);
+  const jobs=els.map(el=>{const t=el.textContent,m=t.match(/^(−?)₹([\d,]+)$/)||t.match(/^()(\d+)(%)$/);if(!m)return null;const n=+m[2].replace(/,/g,'');if(!n)return null;return {el,t,n,neg:m[1],pc:m[3]==='%'}}).filter(Boolean);
+  if(!jobs.length)return;
+  const t0=performance.now(),dur=750;
+  const step=now=>{
+    const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+    for(const j of jobs){if(!j.el.isConnected)continue;const v=Math.round(j.n*e);j.el.textContent=p<1?(j.pc?v+'%':j.neg+'₹'+v.toLocaleString('en-IN')):j.t}
+    if(p<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function render(mode){
+  const v=ui.view,main=$('#view');
+  main.classList.remove('enter','swap');
+  main.innerHTML=(V[v]||V.home)();
+  if(mode){void main.offsetWidth;main.classList.add(mode);clearTimeout(animT);animT=setTimeout(()=>main.classList.remove('enter','swap'),1300);if(mode==='enter')countUp(main)}
   if(v==='tx'){$('#txl').innerHTML=txList();$('#ft').value=ui.ft}
   $('#sideNav').innerHTML=NAV.map(([k,t],i)=>(i===4?'<hr>':'')+'<button data-go="'+k+'"'+(k===v?' aria-current="page"':'')+'>'+ic(k)+t+'</button>').join('');
   const tab=['accounts','goals','settings','more'].includes(v)?'more':v;
   $('#tabs').innerHTML=TABS.map(([k,t])=>'<button data-go="'+k+'"'+(k===tab?' aria-current="page"':'')+'>'+ic(k)+t+'</button>').join('');
   const nx=st.sched.find(i=>!i.inc&&!st.paid[i.id]);
-  $('#promo').innerHTML='<span class="pi">'+ic('extra')+'</span><b>'+debtFree()+'</b><p>'+inr(debtLeft())+' to go.'+(nx?' Next: '+esc(nx.label)+', '+inr(nx.amt)+' on '+fmt(nx.date)+'.':'')+'</p>'+(nx?'<button class="btn p" data-act="pay" data-id="'+esc(nx.id)+'">Mark next paid</button>':'<button class="btn p" data-go="debts">Open debts</button>');
+  $('#promo').innerHTML='<b>'+debtFree()+'</b><p>'+inr(debtLeft())+' to go.'+(nx?' Next: '+esc(nx.label)+', '+inr(nx.amt)+' on '+fmt(nx.date)+'.':'')+'</p>'+(nx?'<button class="btn p" data-act="pay" data-id="'+esc(nx.id)+'">Mark next paid</button>':'<button class="btn p" data-go="debts">Open debts</button>');
   $('#who').innerHTML='<span class="av av-inc">'+(user?ini(user.email):'H')+'</span><span>'+(user?'<b>'+esc(user.email.split('@')[0])+'</b><br>'+esc(user.email):'<b>Not signed in</b><br>Saved on this device')+'</span>';
   const gq=$('#gq');if(gq&&document.activeElement!==gq)gq.value=ui.q;
+  $('#themeBtn').innerHTML=ic(isDark()?'sun':'moon');
+  $('#themeBtn').setAttribute('aria-label',isDark()?'Switch to light mode':'Switch to dark mode');
 }
-function go(v){ui.view=v;render();window.scrollTo(0,0)}
+function go(v){ui.view=v;render('enter');window.scrollTo(0,0)}
+
+/* ---------- theme ---------- */
+const darkMQ=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':darkMQ.matches};
+function setTheme(t){
+  if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;
+  try{if(t)localStorage.setItem('almostry-theme',t);else localStorage.removeItem('almostry-theme')}catch(e){}
+  document.querySelector('meta[name=theme-color]').content=isDark()?'#0c0e0b':'#f3f3f1';
+  render();
+}
+$('#themeBtn').addEventListener('click',()=>setTheme(isDark()?'light':'dark'));
+darkMQ.addEventListener('change',()=>{if(!document.documentElement.dataset.theme)setTheme('')});
+document.querySelector('meta[name=theme-color]').content=isDark()?'#0c0e0b':'#f3f3f1';
 const commit=()=>{save();render()};
 document.addEventListener('input',e=>{
   if(e.target.id!=='gq')return;
@@ -555,8 +589,9 @@ document.addEventListener('click',e=>{
     case 'agoal':openGoal();break;
     case 'egoal':openGoal(st.goals.find(g=>g.id===id));break;
     case 'goaladd':openGoalAdd(st.goals.find(g=>g.id===id));break;
-    case 'mon':ui.month=mAdd(ui.month,+b.dataset.k);render();break;
-    case 'dtab':ui.dtab=b.dataset.k;render();break;
+    case 'mon':ui.month=mAdd(ui.month,+b.dataset.k);render('swap');break;
+    case 'dtab':ui.dtab=b.dataset.k;render('swap');break;
+    case 'theme':setTheme(b.dataset.k);break;
     case 'cm':ui.cm=b.dataset.k;render();break;
     case 'export':exportData();break;
     case 'import':$('#imp').click();break;
@@ -630,7 +665,7 @@ async function signOut(){
 }
 
 async function boot(){
-  render();setSync('local');
+  render('enter');setSync('local');
   if(!(CFG.supabaseUrl&&CFG.supabaseKey&&window.supabase))return;
   sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);setSync('local');
   sb.auth.onAuthStateChange((ev,session)=>{
